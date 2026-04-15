@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Extractor</title>
+  <link rel="stylesheet" href="sidepanel/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部工具栏 -->
+    <header class="toolbar">
+      <div class="toolbar-brand">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21,15 16,10 5,21"/>
+        </svg>
+        <span class="brand-name">Prompt Extractor</span>
+      </div>
+      <button id="btn-settings" class="icon-btn" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 图片预览区 -->
+    <section id="image-preview-section" class="image-preview-section glass-card">
+      <div id="no-image-placeholder" class="no-image-placeholder">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21,15 16,10 5,21"/>
+        </svg>
+        <p>右键点击图片选择「提取图片提示词」<br>或从当前页面提取</p>
+        <button id="btn-extract-current" class="btn-primary">提取当前页面主图</button>
+      </div>
+      <div id="preview-wrapper" class="preview-wrapper hidden">
+        <div class="preview-container">
+          <img id="preview-image" class="preview-image" src="" alt="预览图片">
+          <div id="skeleton-loader" class="skeleton-loader"></div>
+        </div>
+        <div class="source-url-bar">
+          <span id="source-url" class="source-url text-truncate"></span>
+          <button id="btn-copy-url" class="btn-icon-sm" title="复制 URL">复制</button>
+        </div>
+        <div class="extract-actions">
+          <button id="btn-extract" class="btn-primary btn-extract">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> 提取提示词
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 状态指示 -->
+    <section id="status-section" class="status-section hidden">
+      <div class="status-indicator">
+        <div id="spinner" class="spinner"></div>
+        <span id="status-text" class="status-text"></span>
+        <div id="progress-bar-container" class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果展示区（Tab 切换） -->
+    <section id="result-section" class="result-section glass-card hidden">
+      <div class="tab-header">
+        <button class="tab-btn active" data-tab="ocr">OCR 原文</button>
+        <button class="tab-btn" data-tab="ai">AI 提示词</button>
+      </div>
+      
+      <!-- OCR 结果 Tab -->
+      <div id="tab-ocr" class="tab-content active">
+        <pre id="ocr-result-text" class="result-text"></pre>
+        <div class="tab-actions">
+          <span id="ocr-confidence" class="confidence-badge"></span>
+          <button id="btn-re-ocr" class="btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg> 重新 OCR
+          </button>
+          <button id="btn-copy-ocr" class="btn-primary btn-sm">复制全文</button>
+        </div>
+      </div>
+
+      <!-- AI 结果 Tab -->
+      <div id="tab-ai" class="tab-content">
+        <pre id="ai-result-text" class="result-text typewriter"></pre>
+        <div class="tab-actions">
+          <span id="ai-model-badge" class="model-badge"></span>
+          <button id="btn-re-ai" class="btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg> 重新分析
+          </button>
+          <button id="btn-copy-ai" class="btn-primary btn-sm">复制全文</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 编辑区 -->
+    <section id="editor-section" class="editor-section glass-card hidden">
+      <div class="editor-header">
+        <span class="editor-title">编辑提示词</span>
+        <div class="editor-meta">
+          <span id="char-count" class="char-count">0 字</span>
+        </div>
+      </div>
+      <textarea id="editor-textarea" class="editor-textarea" placeholder="在此编辑提取的提示词..."></textarea>
+      <div class="editor-actions">
+        <button id="btn-copy-editor" class="btn-primary btn-sm">复制</button>
+        <button id="btn-toggle-editor" class="btn-ghost btn-sm">收起</button>
+      </div>
+    </section>
+
+    <!-- 编辑按钮（悬浮） -->
+    <button id="btn-show-editor" class="fab-edit glass-card visible">编辑</button>
+
+    <!-- 历史记录 -->
+    <section id="history-section" class="history-section">
+      <div class="history-header" id="history-header">
+        <span class="history-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          历史记录
+          <span id="history-count" class="history-count">0</span>
+        </span>
+        <div class="history-actions">
+          <input id="history-search" type="text" class="search-input" placeholder="搜索...">
+          <button id="btn-clear-history" class="btn-danger btn-xs">清空</button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list collapsed">
+        <p id="empty-history" class="empty-state">暂无历史记录</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="sidepanel/app.js"></script>
+</body>
+</html>

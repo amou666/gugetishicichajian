@@ -12,6 +12,10 @@ label{font-size:12px;color:#888;display:block;margin-bottom:6px}
 input[type=url],input[type=text],input[type=password]{width:100%;padding:10px 14px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(0,0,0,.3);color:#e0e0e0;font-size:13px;outline:none;transition:border .15s}
 input:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,255,.1)}
 .form-group{margin-bottom:16px}
+.input-with-btn{display:flex;gap:8px;align-items:center}
+.input-with-btn input{flex:1}
+.btn-link{padding:10px 16px;background:linear-gradient(135deg,#00D9A5,#00b894);border:none;border-radius:10px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;transition:.15s}
+.btn-link:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,217,165,.35)}
 .btn{width:100%;padding:11px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
 .btn-primary{background:linear-gradient(135deg,#6C63FF,#a855f7);color:#fff}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(108,99,255,.35)}
 .status{text-align:center;margin-top:12px;font-size:13px;height:20px}
@@ -27,7 +31,10 @@ input:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,25
 </div>
 <div class="form-group">
 <label>API Key</label>
+<div class="input-with-btn">
 <input id="apikey" type="password" placeholder="sk-...">
+<a class="btn-link" href="https://api.apiyi.com/register/?aff_code=g37J" target="_blank" rel="noopener">🔑 一键申请</a>
+</div>
 </div>
 <div class="form-group">
 <label>模型名称</label>

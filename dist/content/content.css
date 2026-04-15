@@ -91,6 +91,32 @@
   background: rgba(59, 130, 246, 0.1);
 }
 
+/* 真实润色按钮 */
+.pe-btn-polish {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: white;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.pe-btn-polish:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+}
+.pe-btn-polish:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* 内容区 */
 .pe-float-body {
   padding: 16px;
@@ -207,7 +233,35 @@
 }
 .pe-btn-copy-cn:hover { background: rgba(16, 185, 129, 0.16); }
 
+/* 复制 JSON 按钮 */
+.pe-btn-copy-json {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: rgba(139, 92, 246, 0.1);
+  color: #7c3aed;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+.pe-btn-copy-json:hover { background: rgba(139, 92, 246, 0.18); }
+
+/* JSON 文本区域（等宽字体，紧凑显示） */
+.pe-json-text {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #7c3aed;
+}
+
 /* 中英文结果分区 */
+.pe-result-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 6px;
+}
 .pe-result-section strong {
   display: block;
   font-size: 12px;
@@ -322,3 +376,248 @@
 .pe-hist-copy:hover { background: rgba(16,185,129,0.2); }
 .pe-hist-del { background: rgba(239,68,68,0.08); color: #ef4444; }
 .pe-hist-del:hover { background: rgba(239,68,68,0.16); }
+
+/* ---- 图片悬停 AI 分析按钮（双按钮容器） ---- */
+#pe-hover-btn {
+  position: absolute;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(26, 26, 46, 0.92);
+  border: 1px solid rgba(108, 99, 255, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(108, 99, 255, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pe-hover-btn-item {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1.4;
+  transition: all 0.15s ease;
+}
+
+.pe-hover-btn-item[data-action="analyze"] {
+  background: linear-gradient(135deg, #3B82F6, #6366F1);
+}
+.pe-hover-btn-item[data-action="analyze"]:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.5);
+}
+
+.pe-hover-btn-item[data-action="tryon"] {
+  background: linear-gradient(135deg, #00D9A5, #00b894);
+}
+.pe-hover-btn-item[data-action="tryon"]:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 4px 14px rgba(0, 217, 165, 0.5);
+}
+
+/* ---- 试衣模式专用样式 ---- */
+.pe-tryon-mode {
+  /* 试衣模式标题用绿色主题 */
+}
+.pe-tryon-header .pe-float-title {
+  color: #059669;
+}
+
+/* 试衣图片预览区 */
+.pe-tryon-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(0, 217, 165, 0.1);
+  background: linear-gradient(135deg, #f0fdf9, #ecfdf5);
+}
+.pe-tryon-img-box {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+.pe-tryon-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 217, 165, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.pe-tryon-img-label {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  border: 1px solid rgba(0, 217, 165, 0.2);
+}
+.pe-tryon-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 2px dashed rgba(0, 217, 165, 0.3);
+  background: rgba(0, 217, 165, 0.05);
+  color: #94a3b8;
+  font-size: 24px;
+}
+.pe-tryon-arrow {
+  font-size: 18px;
+  color: #059669;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* 上传区域 */
+.pe-tryon-upload-area {
+  padding: 4px 0;
+}
+.pe-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  border: 2px dashed rgba(0, 217, 165, 0.35);
+  border-radius: 12px;
+  background: rgba(0, 217, 165, 0.03);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pe-upload-zone:hover {
+  border-color: rgba(0, 217, 165, 0.6);
+  background: rgba(0, 217, 165, 0.06);
+}
+.pe-upload-zone.pe-upload-dragover {
+  border-color: #00D9A5;
+  background: rgba(0, 217, 165, 0.12);
+  transform: scale(1.01);
+}
+.pe-upload-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.pe-upload-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+.pe-upload-hint {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* 试衣附加提示词输入 */
+.pe-tryon-prompt-area {
+  margin-top: 12px;
+}
+.pe-tryon-prompt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+.pe-tryon-prompt-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid rgba(0, 217, 165, 0.25);
+  border-radius: 9px;
+  font-size: 12px;
+  color: #1e293b;
+  background: rgba(0, 217, 165, 0.03);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.pe-tryon-prompt-input:focus {
+  border-color: #00D9A5;
+  background: rgba(0, 217, 165, 0.06);
+}
+.pe-tryon-prompt-input::placeholder {
+  color: #94a3b8;
+}
+
+/* 试衣结果文本 */
+.pe-tryon-result-text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #334155;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+/* 试衣结果 - 生成的图片 */
+.pe-tryon-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.pe-tryon-result-img {
+  max-width: 100%;
+  max-height: 50vh;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  object-fit: contain;
+}
+
+/* 试衣底部按钮 */
+.pe-btn-tryon-regenerate,
+.pe-btn-tryon-download,
+.pe-btn-tryon-newtab {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.pe-btn-tryon-regenerate {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white;
+}
+.pe-btn-tryon-regenerate:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+}
+.pe-btn-tryon-download {
+  background: linear-gradient(135deg, #00D9A5, #00b894);
+  color: white;
+}
+.pe-btn-tryon-download:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 217, 165, 0.4);
+}
+.pe-btn-tryon-newtab {
+  background: rgba(59, 130, 246, 0.08);
+  color: #2563eb;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+.pe-btn-tryon-newtab:hover {
+  background: rgba(59, 130, 246, 0.16);
+}
