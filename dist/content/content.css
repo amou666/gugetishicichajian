@@ -621,3 +621,160 @@
 .pe-btn-tryon-newtab:hover {
   background: rgba(59, 130, 246, 0.16);
 }
+
+/* 试衣历史按钮（header） */
+.pe-tryon-history-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  line-height: 1;
+}
+.pe-tryon-history-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* 试衣历史面板 */
+.pe-tryon-history-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  max-height: 70vh;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+.pe-thist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.pe-thist-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pe-thist-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 0 4px;
+  line-height: 1;
+}
+.pe-thist-close:hover { color: #475569; }
+.pe-thist-clear {
+  background: none;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+  color: #ef4444;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+.pe-thist-clear:hover { background: rgba(239, 68, 68, 0.08); }
+.pe-thist-list {
+  overflow-y: auto;
+  padding: 10px 14px;
+  flex: 1;
+}
+.pe-thist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+  margin-bottom: 10px;
+  transition: border-color 0.15s ease;
+}
+.pe-thist-item:hover {
+  border-color: #e2e8f0;
+}
+.pe-thist-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.pe-thist-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+}
+.pe-thist-result-thumb {
+  border-color: rgba(0, 217, 165, 0.3);
+}
+.pe-thist-arrow {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pe-thist-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pe-thist-time {
+  font-size: 11px;
+  color: #94a3b8;
+}
+.pe-thist-prompt {
+  font-size: 11px;
+  color: #64748b;
+  background: rgba(167, 139, 250, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pe-thist-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.pe-thist-view, .pe-thist-del {
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.pe-thist-view {
+  background: rgba(0, 217, 165, 0.1);
+  color: #00b894;
+}
+.pe-thist-view:hover {
+  background: rgba(0, 217, 165, 0.2);
+}
+.pe-thist-del {
+  background: rgba(239, 68, 68, 0.06);
+  color: #ef4444;
+}
+.pe-thist-del:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
