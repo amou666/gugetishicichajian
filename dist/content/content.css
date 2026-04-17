@@ -425,6 +425,14 @@
   box-shadow: 0 4px 14px rgba(0, 217, 165, 0.5);
 }
 
+.pe-hover-btn-item[data-action="placement"] {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+}
+.pe-hover-btn-item[data-action="placement"]:hover {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.5);
+}
+
 /* ---- 试衣模式专用样式 ---- */
 .pe-tryon-mode {
   /* 试衣模式标题用绿色主题 */
@@ -491,18 +499,22 @@
 /* 上传区域 */
 .pe-tryon-upload-area {
   padding: 4px 0;
+  display: flex;
+  gap: 10px;
 }
 .pe-upload-zone {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: 18px 10px;
   border: 2px dashed rgba(0, 217, 165, 0.35);
   border-radius: 12px;
   background: rgba(0, 217, 165, 0.03);
   cursor: pointer;
   transition: all 0.2s ease;
+  flex: 1;
+  min-width: 0;
 }
 .pe-upload-zone:hover {
   border-color: rgba(0, 217, 165, 0.6);
@@ -514,18 +526,20 @@
   transform: scale(1.01);
 }
 .pe-upload-icon {
-  font-size: 32px;
-  margin-bottom: 8px;
+  font-size: 28px;
+  margin-bottom: 6px;
 }
 .pe-upload-text {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: #1e293b;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
+  text-align: center;
 }
 .pe-upload-hint {
-  font-size: 11px;
+  font-size: 10px;
   color: #94a3b8;
+  text-align: center;
 }
 
 /* 试衣附加提示词输入 */
@@ -558,6 +572,93 @@
 }
 .pe-tryon-prompt-input::placeholder {
   color: #94a3b8;
+}
+
+/* 背面衣服上传区（稍小、虚线更细） */
+.pe-upload-zone-back {
+  padding: 18px 10px;
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: rgba(0, 217, 165, 0.22);
+  background: rgba(0, 217, 165, 0.015);
+}
+.pe-upload-zone-back .pe-upload-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.pe-upload-zone-back .pe-upload-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+.pe-upload-zone-back .pe-upload-hint {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+/* 模特上传区 - 蓝色主题区分 */
+.pe-upload-zone-model {
+  padding: 18px 10px;
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.03);
+}
+.pe-upload-zone-model:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(59, 130, 246, 0.08);
+}
+.pe-upload-zone-model.pe-upload-dragover {
+  border-color: #3B82F6;
+  background: rgba(59, 130, 246, 0.12);
+  transform: scale(1.01);
+}
+.pe-upload-zone-model .pe-upload-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.pe-upload-zone-model .pe-upload-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+}
+.pe-upload-zone-model .pe-upload-hint {
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+/* 确认生成按钮（绿色渐变） */
+.pe-btn-tryon-confirm {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+}
+.pe-btn-tryon-confirm:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+.pe-btn-tryon-confirm:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+.pe-btn-tryon-confirm:disabled,
+.pe-btn-tryon-confirm.pe-btn-disabled {
+  background: linear-gradient(135deg, #d1d5db, #9ca3af);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
 }
 
 /* 试衣结果文本 */
@@ -635,6 +736,21 @@
 }
 .pe-tryon-history-btn:hover {
   background: rgba(0, 0, 0, 0.06);
+}
+
+/* 放置模块历史按钮 */
+.pe-placement-history-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  line-height: 1;
+}
+.pe-placement-history-btn:hover {
+  background: rgba(124, 58, 237, 0.1);
 }
 
 /* 试衣历史面板 */
@@ -777,4 +893,179 @@
 }
 .pe-thist-del:hover {
   background: rgba(239, 68, 68, 0.14);
+}
+
+/* ---- 人物放置模块样式（紫色主题） ---- */
+.pe-placement-mode {
+  /* 紫色主题边框 */
+  border: 1px solid rgba(124, 58, 237, 0.18);
+}
+.pe-placement-mode .pe-float-body {
+  scrollbar-color: rgba(124,58,237,0.25) transparent;
+}
+.pe-placement-mode .pe-float-body::-webkit-scrollbar-thumb {
+  background: rgba(124,58,237,0.25);
+}
+
+.pe-placement-header {
+  background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+  border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+}
+.pe-placement-header .pe-float-title {
+  color: #7c3aed;
+}
+
+.pe-placement-section {
+  margin-bottom: 12px;
+}
+
+.pe-placement-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.pe-placement-ref-preview {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  background: rgba(124, 58, 237, 0.05);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  border-radius: 10px;
+}
+
+.pe-placement-ref-preview img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid rgba(124, 58, 237, 0.2);
+}
+
+.pe-placement-ref-info {
+  font-size: 12px;
+  color: #64748b;
+  flex: 1;
+}
+
+/* 分析按钮 */
+.pe-btn-analyze-scene {
+  float: right;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pe-btn-analyze-scene:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
+.pe-btn-analyze-scene:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+/* 两部分提示词区域 */
+.pe-placement-prompts {
+  margin: 12px 0;
+}
+
+.pe-prompt-section {
+  margin-bottom: 12px;
+}
+
+.pe-prompt-section:last-child {
+  margin-bottom: 0;
+}
+
+.pe-prompt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pe-prompt-section textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1e293b;
+  resize: vertical;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+
+.pe-prompt-section textarea:focus {
+  outline: none;
+  border-color: #7c3aed;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.pe-prompt-section textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* 分析中动画 */
+.pe-analyzing-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(124, 58, 237, 0.2);
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: peSpin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+/* 生成按钮（紫色渐变） */
+.pe-btn-placement-generate {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+}
+.pe-btn-placement-generate:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+}
+.pe-btn-placement-generate:disabled {
+  background: linear-gradient(135deg, #d1d5db, #9ca3af);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* 衣服上传区样式（在放置模块中） */
+.pe-upload-zone-clothes {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.03);
+}
+.pe-upload-zone-clothes:hover {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.08);
 }
