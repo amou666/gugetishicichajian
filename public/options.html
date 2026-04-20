@@ -5,12 +5,15 @@
 <title>Prompt Extractor - 设置</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,sans-serif;background:#0f0f1a;color:#e0e0e0;display:flex;justify-content:center;align-items:center;min-height:100vh}
-.card{background:rgba(26,26,46,0.9);border:1px solid rgba(108,99,255,.2);border-radius:16px;padding:32px;width:420px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+body{font-family:-apple-system,sans-serif;background:#0f0f1a;color:#e0e0e0;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.card{background:rgba(26,26,46,0.9);border:1px solid rgba(108,99,255,.2);border-radius:16px;padding:32px;width:460px;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:90vh;overflow-y:auto}
 h1{font-size:18px;font-weight:700;background:linear-gradient(135deg,#6C63FF,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:24px;text-align:center}
+h2{font-size:14px;font-weight:600;color:#6C63FF;margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(108,99,255,.2)}
 label{font-size:12px;color:#888;display:block;margin-bottom:6px}
 input[type=url],input[type=text],input[type=password]{width:100%;padding:10px 14px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(0,0,0,.3);color:#e0e0e0;font-size:13px;outline:none;transition:border .15s}
 input:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,255,.1)}
+textarea{width:100%;padding:10px 14px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(0,0,0,.3);color:#e0e0e0;font-size:13px;outline:none;transition:border .15s;resize:vertical;min-height:80px;font-family:inherit}
+textarea:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,255,.1)}
 .form-group{margin-bottom:16px}
 .input-with-btn{display:flex;gap:8px;align-items:center}
 .input-with-btn input{flex:1}
@@ -20,11 +23,17 @@ input:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,25
 .btn-primary{background:linear-gradient(135deg,#6C63FF,#a855f7);color:#fff}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(108,99,255,.35)}
 .status{text-align:center;margin-top:12px;font-size:13px;height:20px}
 .success{color:#00D9A5}.error{color:#ff6b6b}
+.radio-group{display:flex;gap:16px;margin-bottom:12px}
+.radio-label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:#ccc}
+.radio-label input[type=radio]{margin:0}
+.hint{font-size:11px;color:#666;margin-top:4px}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>🤖 Prompt Extractor</h1>
+
+<h2>🔧 API 设置</h2>
 <div class="form-group">
 <label>API Endpoint</label>
 <input id="endpoint" type="url" value="https://api.apiyi.com/v1/chat/completions">
@@ -40,6 +49,22 @@ input:focus{border-color:rgba(108,99,255,.5);box-shadow:0 0 0 3px rgba(108,99,25
 <label>模型名称</label>
 <input id="model" type="text" value="nano-banana-2">
 </div>
+
+<h2>🌐 网站白名单</h2>
+<div class="form-group">
+<label>生效范围</label>
+<div class="radio-group">
+<label class="radio-label"><input type="radio" name="siteMode" value="all" checked> 所有网站</label>
+<label class="radio-label"><input type="radio" name="siteMode" value="allowlist"> 仅白名单</label>
+<label class="radio-label"><input type="radio" name="siteMode" value="blocklist"> 黑名单模式</label>
+</div>
+</div>
+<div class="form-group">
+<label>网站列表（每行一个域名，如：example.com）</label>
+<textarea id="siteList" placeholder="google.com&#10;github.com&#10;..."></textarea>
+<div class="hint">• 白名单模式：仅在列表中的网站生效&#10;• 黑名单模式：在列表中的网站不生效</div>
+</div>
+
 <button class="btn btn-primary" id="btn-save">💾 保存设置</button>
 <div id="status" class="status"></div>
 </div>
